@@ -41,6 +41,12 @@ interface Stats {
   system?: SystemStats
 }
 
+export function formatMetric(value: unknown, digits: number): string {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? value.toFixed(digits)
+    : '—'
+}
+
 const agentCommands = new Set(['claude', 'codex', 'copilot', 'opencode'])
 const shellCommands = new Set(['bash', 'zsh', 'fish', 'sh', 'dash', 'ksh', 'csh', 'tcsh', 'tmux', 'login'])
 
@@ -177,9 +183,9 @@ function SystemStatsCard({ system }: { system: SystemStats }) {
           <div>
             <div className="text-[10px] text-muted-foreground/60 mb-0.5">Load Average</div>
             <div className="text-[13px] text-foreground font-mono">
-              {system.load['1m'].toFixed(2)}{' '}
-              <span className="text-muted-foreground">{system.load['5m'].toFixed(2)}</span>{' '}
-              <span className="text-muted-foreground/60">{system.load['15m'].toFixed(2)}</span>
+              {formatMetric(system.load['1m'], 2)}{' '}
+              <span className="text-muted-foreground">{formatMetric(system.load['5m'], 2)}</span>{' '}
+              <span className="text-muted-foreground/60">{formatMetric(system.load['15m'], 2)}</span>
             </div>
           </div>
         )}
@@ -187,8 +193,8 @@ function SystemStatsCard({ system }: { system: SystemStats }) {
           <div>
             <div className="text-[10px] text-muted-foreground/60 mb-0.5">Memory</div>
             <div className="text-[13px] text-foreground">
-              {(system.memory.used_mb / 1024).toFixed(1)}
-              <span className="text-muted-foreground/60"> / {(system.memory.total_mb / 1024).toFixed(1)} GB</span>
+              {formatMetric(system.memory.used_mb / 1024, 1)}
+              <span className="text-muted-foreground/60"> / {formatMetric(system.memory.total_mb / 1024, 1)} GB</span>
             </div>
           </div>
         )}
@@ -209,7 +215,7 @@ function SystemStatsCard({ system }: { system: SystemStats }) {
         <div>
           <div className="text-[10px] text-muted-foreground/60 mb-0.5">TmuxAtlas Memory</div>
           <div className="text-[13px] text-foreground">
-            {system.tmuxatlas_mem_mb.toFixed(1)} MB
+            {formatMetric(system.tmuxatlas_mem_mb, 1)} MB
           </div>
         </div>
         <div>
